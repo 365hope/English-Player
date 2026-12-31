@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>读后续写十句骨架精研与套写工坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Helper semantic & highlight tints */
+      --gold-tint: #f5e6c4;
+      --slate-tint: #e8f0f2;
+      --pine-tint: #e7f2ed;
+      --brick-tint: #faeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Fonts (Non-Latin listed first per foundation rules) */
+      --font-headline: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.5vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.3;
+    }
+    .dossier-pill--zh {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 var(--space-md);
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+    .lede-prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+      font-size: 0.95rem;
+    }
+
+    /* Quick Jump Navigation Strip */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-anchor .index-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* KPI / Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Progress bar inside KPI */
+    .mini-progress-track {
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section 01: Arc Chart + Inspector */
+    .arc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .legend-dot--anchor { background: var(--data-1); }
+    .legend-dot--support { background: var(--data-2); }
+    .legend-dot--echo {
+      width: 16px;
+      height: 2px;
+      border-radius: 0;
+      border-top: 2px dashed var(--data-4);
+      background: transparent;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      min-height: 310px;
+    }
+    .arc-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-bg-p1 { fill: var(--background); }
+    .svg-bg-p2 { fill: var(--surface-container); opacity: 0.45; }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-divider { stroke: var(--border-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .svg-axis-text {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .svg-zone-text {
+      fill: var(--secondary);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .svg-curve {
+      fill: none;
+      stroke: var(--data-1);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .svg-echo-arc {
+      fill: none;
+      stroke: var(--data-4);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+      opacity: 0.85;
+    }
+    .svg-echo-label {
+      fill: var(--data-4);
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .arc-node-group {
+      cursor: pointer;
+    }
+    .arc-node-hit {
+      fill: transparent;
+    }
+    .arc-node-ring {
+      fill: none;
+      stroke: var(--primary-container);
+      stroke-width: 3;
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .arc-node-group.is-active .arc-node-ring,
+    .arc-node-group:focus-visible .arc-node-ring {
+      opacity: 1;
+    }
+    .arc-node-dot {
+      stroke: var(--surface-container-low);
+      stroke-width: 2;
+      transition: r var(--dur-micro) var(--ease-out);
+    }
+    .arc-node-dot--ding { fill: var(--data-1); }
+    .arc-node-dot--fu { fill: var(--data-2); }
+    .arc-node-label {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .arc-node-short {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 10px;
+      text-anchor: middle;
+    }
+    .arc-node-group.is-active .arc-node-label {
+      fill: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Inspector panel beside chart */
+    .inspector-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .role-badge--ding {
+      background: var(--slate-tint);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+    .role-badge--fu {
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+    .inspector-block-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-template {
+      font-size: 0.9375rem;
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .inspector-exemplar {
+      font-family: 'Source Serif 4', 'Noto Serif SC', serif;
+      font-size: 1rem;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .inspector-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    /* Aside methodology box (Briefing Treatment #5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .aside-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .aside-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons (Briefing style: 4px radius, crisp ink/secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-muted);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn--gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn--gold:hover {
+      background: var(--gold-tint);
+      border-color: var(--tertiary);
+    }
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Study Controls Toolbar */
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .toolbar-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    /* Sentence Breakdown Cards */
+    .sentence-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sentence-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .sentence-card.is-highlighted {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--slate-tint);
+    }
+    .sentence-card.is-mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .sentence-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .sentence-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .s-index-box {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 0.2rem 0.45rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+    .grammar-tag {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--pine-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .sentence-body {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pattern-row, .exemplar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .row-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .template-line {
+      font-size: 0.96875rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+    .slot-pill {
+      display: inline-block;
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+      margin: 0 0.1rem;
+      font-size: 0.9em;
+    }
+    .exemplar-line {
+      font-family: 'Source Serif 4', 'Noto Serif SC', serif;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin: 0;
+    }
+    .filled-span {
+      background: var(--slate-tint);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 0.05rem 0.28rem;
+      border-radius: var(--badge-radius);
+      border-bottom: 1.5px solid var(--secondary);
+    }
+    .cloze-btn {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      min-height: 30px;
+      margin: 0.1rem;
+      border-radius: var(--badge-radius);
+      border: 1px dashed var(--secondary);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cloze-btn:hover {
+      background: var(--slate-tint);
+    }
+    .cloze-btn.is-revealed {
+      border-style: solid;
+      border-color: var(--positive);
+      background: var(--pine-tint);
+      color: var(--positive);
+      font-family: 'Source Serif 4', 'Noto Serif SC', serif;
+      font-size: 0.98rem;
+    }
+
+    .sentence-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .grammar-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    /* Section 04: Interactive Workbench */
+    .workbench-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workbench-inputs {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .para-group-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--section-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slot-editor-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .slot-editor-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .slot-live-sentence {
+      font-family: 'Source Serif 4', 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      background: var(--background);
+      border-left: 3px solid var(--border-muted);
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .slot-live-sentence.is-complete {
+      border-left-color: var(--positive);
+    }
+    .slot-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group--wide {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .field-hint {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      font-size: 0.72rem;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.4;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-input:hover, .field-select:hover {
+      border-color: var(--outline);
+    }
+    .field-input:focus-visible, .field-select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 0;
+      border-color: var(--focus);
+    }
+
+    /* Live Output Panel */
+    .output-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .output-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .stat-mini-label {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .stat-mini-val {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .essay-preview-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: 'Source Serif 4', 'Noto Serif SC', serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+    .essay-para-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs);
+    }
+    .essay-para {
+      margin: 0 0 var(--space-md);
+    }
+    .essay-para:last-child {
+      margin-bottom: 0;
+    }
+    .essay-slot-filled {
+      background: var(--slate-tint);
+      color: var(--secondary);
+      padding: 0.02rem 0.2rem;
+      border-radius: var(--badge-radius);
+    }
+    .essay-slot-missing {
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+      border: 1px dashed var(--tertiary);
+    }
+    .output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .status-banner {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-height: 1.4em;
+      color: var(--positive);
+      margin: 0;
+    }
+    .status-banner.is-warn {
+      color: var(--tertiary);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .arc-layout,
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+      .output-panel {
+        order: -1;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .sentence-card, .output-panel {
+        padding: var(--space-md);
+      }
+      .output-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Opening Dossier -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">WRITING DOSSIER</span>
+          <span class="dossier-meta">CONTINUATION WRITING · 2 PARAGRAPHS · 10 SENTENCES</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-meta">MASTERY 0 / 10</span>
+      </div>
+
+      <h1 class="title">读后续写十句骨架精研与套写工坊</h1>
+      <p class="standfirst">用「五定五辅」双向咬合结构，将前文伏笔精准推向危机谷底，并在第二段自然破局、落笔升华。</p>
+      <p class="lede-prose">
+        这两段十句写作模板把英语读后续写拆解为可复用的功能句位：第一段由衔接引入、动作链推进、环境映衬情绪、突发状况深化，直至屏息迎战的悬念定格；第二段以细节呼应开篇，经由温柔安抚与协同行动化解危机，最后在积极情绪涌动中完成主题升华。下方可逐句剖析结构、切换挖空自测，并直接填入你的新情境槽位生成完整成文。
+      </p>
+
+      <nav class="quick-nav" aria-label="章节快速跳转">
+        <a class="nav-anchor" href="#sec-overview"><span class="index-num">01</span> 情绪弧线与定辅分工</a>
+        <a class="nav-anchor" href="#sec-para1"><span class="index-num">02</span> 第一段精讲（句1–句5）</a>
+        <a class="nav-anchor" href="#sec-para2"><span class="index-num">03</span> 第二段精讲（句6–句10）</a>
+        <a class="nav-anchor" href="#sec-workbench"><span class="index-num">04</span> 槽位套写实操工坊</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">结构容量</span>
+            <span class="index-num">01</span>
+          </div>
+          <div class="figure-value">2 段 · 10 句</div>
+          <p class="figure-note">每段严格 5 句定式，节奏均匀清晰</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">句位职能配比</span>
+            <span class="index-num">02</span>
+          </div>
+          <div class="figure-value">5 定 + 5 辅</div>
+          <p class="figure-note">5 句定海锚点锁剧情，5 句细节推进丰血肉</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">源文范例词数</span>
+            <span class="index-num">03</span>
+          </div>
+          <div class="figure-value" id="kpi-exemplar-words">-- words</div>
+          <p class="figure-note">车库刮痕范文完整成篇词数基准</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">句型掌握进度</span>
+            <span class="index-num">04</span>
+          </div>
+          <div class="figure-value" id="kpi-mastery-count">0 / 10 句</div>
+          <div class="mini-progress-track" aria-hidden="true">
+            <div class="mini-progress-fill" id="kpi-mastery-bar"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 01: Narrative Tension & Structure Map -->
+    <section id="sec-overview" aria-labelledby="heading-overview">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--zh">结构总览</span>
+          <span class="dossier-meta">SECTION 01 · TENSION ARC &amp; CROSS-PARAGRAPH ECHO</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-overview">第一段在「情绪谷底」悬停，第二段靠「细节呼应」翻转</h2>
+      <p class="section-sub">
+        点击或使用键盘选中曲线上的任意句位节点（S01–S10），右侧面板会同步展示该句在模板中的定位、核心语法支点与跨段呼应关系。
+      </p>
+
+      <div class="arc-layout">
+        <div class="figure-card chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">十句情绪张力与跨段呼应曲线</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--anchor"></span>「定」锚点句（5句）</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--support"></span>「辅」细节句（5句）</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--echo"></span>跨段细节/主题呼应</span>
+            </div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg id="arc-svg" class="arc-svg" viewBox="0 0 680 320" role="img" aria-label="读后续写十句情绪张力与结构呼应图">
+              <!-- Background regions -->
+              <rect class="svg-bg-p1" x="48" y="28" width="302" height="236"></rect>
+              <rect class="svg-bg-p2" x="350" y="28" width="302" height="236"></rect>
+
+              <!-- Horizontal gridlines -->
+              <line class="svg-gridline" x1="48" y1="68" x2="652" y2="68"></line>
+              <line class="svg-gridline" x1="48" y1="146" x2="652" y2="146"></line>
+              <line class="svg-gridline" x1="48" y1="224" x2="652" y2="224"></line>
+
+              <!-- Y axis semantic labels -->
+              <text class="svg-axis-text" x="42" y="72" text-anchor="end">升华/释怀</text>
+              <text class="svg-axis-text" x="42" y="150" text-anchor="end">转折平衡</text>
+              <text class="svg-axis-text" x="42" y="228" text-anchor="end">惊慌/谷底</text>
+
+              <!-- Paragraph divider & headers -->
+              <line class="svg-divider" x1="350" y1="24" x2="350" y2="270"></line>
+              <text class="svg-zone-text" x="199" y="46" text-anchor="middle">Para 1 · 危机升级与悬念定格（句1–句5）</text>
+              <text class="svg-zone-text" x="501" y="46" text-anchor="middle">Para 2 · 呼应破局与温情升华（句6–句10）</text>
+
+              <!-- Cross-paragraph echo arcs -->
+              <path class="svg-echo-arc" d="M 80 188 C 165 92, 315 92, 382 142"></path>
+              <text class="svg-echo-label" x="230" y="96" text-anchor="middle">细节呼应：颤抖的双手 ➔ 察觉局促</text>
+
+              <path class="svg-echo-arc" d="M 320 206 C 420 256, 540 218, 622 66"></path>
+              <text class="svg-echo-label" x="500" y="246" text-anchor="middle">首尾闭环：预设风暴 ➔ 避风港升华</text>
+
+              <!-- Main curve path (computed coordinates matching nodes) -->
+              <path class="svg-curve" d="M 80 188 L 140 204 L 200 214 L 260 232 L 320 206 L 382 142 L 442 114 L 502 92 L 562 72 L 622 58"></path>
+
+              <!-- Interactive nodes injected by JS -->
+              <g id="arc-nodes-layer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="figure-card inspector-card" id="arc-inspector" aria-live="polite">
+          <div>
+            <div class="inspector-meta-row">
+              <span class="index-num" id="insp-id">PARA 1 · 句1</span>
+              <span class="role-badge role-badge--ding" id="insp-role">【定-衔接】</span>
+            </div>
+            <h3 class="chart-title" id="insp-title" style="margin-top: var(--space-sm);">衔接前文，引出第一反应</h3>
+          </div>
+
+          <div>
+            <div class="inspector-block-label">模板句型骨架</div>
+            <p class="inspector-template" id="insp-template"></p>
+          </div>
+
+          <div>
+            <div class="inspector-block-label">源文范例成句</div>
+            <p class="inspector-exemplar" id="insp-exemplar"></p>
+          </div>
+
+          <p class="inspector-note" id="insp-note"></p>
+
+          <div class="inspector-actions">
+            <button type="button" class="btn btn--secondary btn--sm" id="insp-jump-card-btn" onclick="jumpToSentenceCard()">定位到精讲卡片</button>
+            <button type="button" class="btn btn--primary btn--sm" id="insp-jump-work-btn" onclick="jumpToWorkbench()">去工坊套写此句</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div class="aside-grid">
+          <div>
+            <h3 class="aside-title">「定」锚点句（句1、句5、句6、句9、句10）</h3>
+            <p class="aside-text">承担段落转承、悬念停顿、跨段呼应与主题收束的硬性骨架。这 5 句决定阅卷人能否一眼看清故事起承转合的逻辑链。</p>
+          </div>
+          <div>
+            <h3 class="aside-title">「辅」推进句（句2、句3、句4、句7、句8）</h3>
+            <p class="aside-text">负责放大画面感：用“三连动作链”刻画慌乱或安抚，用“With 复合结构”和“独立主格”渲染氛围与突发阻滞，让情绪变化真实可信。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Controls Bar (Shared for Para 1 & Para 2 breakdown) -->
+    <section id="sec-para1" aria-labelledby="heading-para1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--zh">第一段剖析</span>
+          <span class="dossier-meta">PARAGRAPH 1 · SENTENCES 01–05 · CRISIS &amp; CLIFFHANGER</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-para1">第一段逐句精讲：从惊慌掩饰到屏息迎风暴</h2>
+      <p class="section-sub">
+        第 1–5 句围绕「犯错/困境后的心理震荡」层层加码：动作链（句2）与环境描写（句3）把情绪压到谷底（句4），最后用双分词结构把主角定格在“抬头迎接风暴”的瞬间（句5）。
+      </p>
+
+      <div class="study-toolbar" role="region" aria-label="精讲显示模式控制">
+        <div class="toolbar-group">
+          <span class="toolbar-label">研习模式</span>
+          <button type="button" class="btn btn--sm btn--secondary is-selected" id="mode-compare-btn" onclick="setStudyMode('compare')">对照拆解</button>
+          <button type="button" class="btn btn--sm btn--secondary" id="mode-cloze-btn" onclick="setStudyMode('cloze')">挖空自测</button>
+        </div>
+        <div class="toolbar-group">
+          <span class="toolbar-label">句位筛选</span>
+          <button type="button" class="btn btn--sm btn--secondary is-selected" id="filter-all-btn" onclick="setRoleFilter('all')">全部 10 句</button>
+          <button type="button" class="btn btn--sm btn--secondary" id="filter-ding-btn" onclick="setRoleFilter('ding')">仅看「定」锚点句</button>
+          <button type="button" class="btn btn--sm btn--secondary" id="cloze-reset-btn" onclick="resetClozeReveals()" style="display: none;">重置挖空遮罩</button>
+        </div>
+      </div>
+
+      <div class="sentence-list" id="para1-cards"></div>
+    </section>
+
+    <section id="sec-para2" aria-labelledby="heading-para2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--zh">第二段剖析</span>
+          <span class="dossier-meta">PARAGRAPH 2 · SENTENCES 06–10 · ECHO, ACTION &amp; THEME</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-para2">第二段逐句精讲：以细节呼应破局，在协同中升华主题</h2>
+      <p class="section-sub">
+        第 6 句不急于直接原谅，而是先借「苍白脸色与颤抖双手」接住第一段留下的细节；第 7–8 句用温柔动作链与并肩行动落地解决方案，最终在第 9–10 句完成情绪释放与家庭主题金句点题。
+      </p>
+
+      <div class="sentence-list" id="para2-cards"></div>
+    </section>
+
+    <!-- Section 04: Interactive 10-Sentence Workbench -->
+    <section id="sec-workbench" aria-labelledby="heading-workbench">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--zh">套写实操工坊</span>
+          <span class="dossier-meta">SECTION 04 · INTERACTIVE SLOT COMPOSER &amp; LIVE DRAFT</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-workbench">填入你的故事槽位，实时生成两段十句成文</h2>
+      <p class="section-sub">
+        工坊默认载入源文「车库刮痕风波」的槽位示例，方便你观察每个变量如何嵌入句型。点击「清空槽位」即可填入自己的新考题情节，右侧将实时统计词数并拼合两段成文（输入会自动保存）。
+      </p>
+
+      <div class="workbench-toolbar">
+        <div class="toolbar-group">
+          <button type="button" class="btn btn--primary" onclick="loadExemplarPreset()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            载入源文范例（车库刮痕）
+          </button>
+          <button type="button" class="btn btn--secondary" id="clear-slots-btn" onclick="clearAllSlots(this)">
+            <i data-lucide="eraser" aria-hidden="true"></i>
+            清空所有槽位（自拟套写）
+          </button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn--secondary btn--sm is-selected" id="toggle-highlight-btn" onclick="togglePreviewHighlight()">
+            高亮已填槽位：开启
+          </button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left: Slot Input Forms -->
+        <div class="workbench-inputs">
+          <div>
+            <h3 class="para-group-title">
+              <span>第一段槽位（句1–句5）</span>
+              <span class="dossier-meta" id="p1-filled-badge">5 / 5 READY</span>
+            </h3>
+            <div id="workbench-p1"></div>
+          </div>
+
+          <div>
+            <h3 class="para-group-title">
+              <span>第二段槽位（句6–句10）</span>
+              <span class="dossier-meta" id="p2-filled-badge">5 / 5 READY</span>
+            </h3>
+            <div id="workbench-p2"></div>
+          </div>
+        </div>
+
+        <!-- Right / Top on mobile: Live Output Essay -->
+        <aside class="output-panel" aria-label="实时成文预览与导出">
+          <div class="inspector-meta-row" style="padding-bottom: var(--space-xs);">
+            <span class="dossier-pill dossier-pill--zh">实时成文输出</span>
+            <span class="dossier-meta" id="output-ready-meta">10 / 10 SENTENCES</span>
+          </div>
+
+          <div class="output-stats">
+            <div>
+              <div class="stat-mini-label">总词数</div>
+              <div class="stat-mini-val" id="out-total-words">0 words</div>
+            </div>
+            <div>
+              <div class="stat-mini-label">第一段 / 第二段</div>
+              <div class="stat-mini-val" id="out-split-words">0 / 0</div>
+            </div>
+            <div>
+              <div class="stat-mini-label">完成句数</div>
+              <div class="stat-mini-val" id="out-complete-count">0 / 10 句</div>
+            </div>
+          </div>
+
+          <div class="essay-preview-box" id="essay-preview-box" aria-live="polite">
+            <div class="essay-para-label">Paragraph 1 · 危机与悬念</div>
+            <p class="essay-para" id="preview-para-1"></p>
+            <div class="essay-para-label">Paragraph 2 · 呼应与升华</div>
+            <p class="essay-para" id="preview-para-2"></p>
+          </div>
+
+          <div class="output-actions">
+            <button type="button" class="btn btn--primary" onclick="copyEssayText()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              复制两段全文
+            </button>
+            <button type="button" class="btn btn--gold" onclick="exportEssayTxt()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              导出文本 (.txt)
+            </button>
+          </div>
+          <p class="status-banner" id="workbench-status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>内容来源：用户笔记《写作句型模板》（第一段句1–句5与第二段句6–句10完整模板及车库刮痕成句范例）</span>
+      <span class="dossier-meta">SAVED NOTE GROUNDED · STATE PERSISTED</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SENTENCES = [
+      {
+        id: 1,
+        para: 1,
+        code: `P1·S01`,
+        roleTag: `【定-衔接】`,
+        roleType: `ding`,
+        shortTitle: `惊慌初现`,
+        grammarTag: `现在分词短语作状语 + couldn't help but + 独立主格伴随`,
+        arcX: 80,
+        arcY: 188,
+        templateParts: [
+          { type: `slot`, label: `Hearing/Seeing/Realizing` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, label: `(前文提到的细节)` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, label: `【主角】` },
+          { type: `text`, value: ` couldn't help but ` },
+          { type: `slot`, label: `(主角的第一反应动作)` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `slot`, key: `s1_verb`, hint: `引导分词`, value: `Realizing` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, key: `s1_detail`, hint: `前文细节`, value: `the terrible mistake I had made` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, key: `s1_hero`, hint: `主角`, value: `I` },
+          { type: `text`, value: ` couldn't help but ` },
+          { type: `slot`, key: `s1_reaction`, hint: `第一反应动作`, value: `feel a surge of panic, my hands trembling uncontrollably` },
+          { type: `text`, value: `.` }
+        ],
+        note: `开篇紧扣上一段末尾事件。范例在核心动作 feel a surge of panic 后自然补上独立主格 my hands trembling uncontrollably，为第 6 句的“细节呼应”埋下伏笔。`,
+        slots: [
+          { key: `s1_verb`, label: `句首分词引导`, hint: `三选一衔接感官/认知`, type: `select`, options: [`Realizing`, `Hearing`, `Seeing`], defaultVal: `Realizing` },
+          { key: `s1_hero`, label: `主角人称`, hint: `如 I / she / he`, type: `text`, defaultVal: `I` },
+          { key: `s1_detail`, label: `前文提到的细节`, hint: `名词短语或从句`, type: `text`, wide: true, defaultVal: `the terrible mistake I had made` },
+          { key: `s1_reaction`, label: `主角的第一反应动作`, hint: `接 couldn't help but 后的动词原形短语`, type: `text`, wide: true, defaultVal: `feel a surge of panic, my hands trembling uncontrollably` }
+        ]
+      },
+      {
+        id: 2,
+        para: 1,
+        code: `P1·S02`,
+        roleTag: `【辅-推进】`,
+        roleType: `fu`,
+        shortTitle: `三连掩饰`,
+        grammarTag: `Without hesitation 引领 + 三连过去式动词链 (A, B, and C)`,
+        arcX: 140,
+        arcY: 204,
+        templateParts: [
+          { type: `text`, value: `Without hesitation, ` },
+          { type: `slot`, label: `【主角】` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, label: `(动作1)` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, label: `(动作2)` },
+          { type: `text`, value: `, and ` },
+          { type: `slot`, label: `(动作3)` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `Without hesitation, ` },
+          { type: `slot`, key: `s2_hero`, hint: `主角`, value: `I` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, key: `s2_act1`, hint: `动作1`, value: `hid the hard brush behind my back` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, key: `s2_act2`, hint: `动作2`, value: `lowered my head` },
+          { type: `text`, value: `, and ` },
+          { type: `slot`, key: `s2_act3`, hint: `动作3`, value: `stared blankly at the ground` },
+          { type: `text`, value: `.` }
+        ],
+        note: `连续三个具体肢体动作（藏刷子、低头、呆看地面）比单纯写“我很紧张”更具画面张力，节奏紧凑地推进事件。`,
+        slots: [
+          { key: `s2_hero`, label: `主角人称`, hint: `如 I / she / he`, type: `text`, defaultVal: `I` },
+          { key: `s2_act1`, label: `动作1（过去式短语）`, hint: `第一反应肢体动作`, type: `text`, defaultVal: `hid the hard brush behind my back` },
+          { key: `s2_act2`, label: `动作2（过去式短语）`, hint: `承接神态或姿态`, type: `text`, defaultVal: `lowered my head` },
+          { key: `s2_act3`, label: `动作3（过去式短语）`, hint: `视线或定格收尾`, type: `text`, defaultVal: `stared blankly at the ground` }
+        ]
+      },
+      {
+        id: 3,
+        para: 1,
+        code: `P1·S03`,
+        roleTag: `【辅-描写】`,
+        roleType: `fu`,
+        shortTitle: `环境映疚`,
+        grammarTag: `With 复合结构烘托环境 + 无灵主语 (a sense of... welled up)`,
+        arcX: 200,
+        arcY: 214,
+        templateParts: [
+          { type: `text`, value: `With ` },
+          { type: `slot`, label: `(名词)` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, label: `(V-ing/V-ed/介词短语)` },
+          { type: `text`, value: `, a sense of ` },
+          { type: `slot`, label: `(情绪词)` },
+          { type: `text`, value: ` welled up in ` },
+          { type: `slot`, label: `【主角的】` },
+          { type: `text`, value: ` heart.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `With ` },
+          { type: `slot`, key: `s3_noun`, hint: `环境名词`, value: `the chilly wind` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, key: `s3_state`, hint: `V-ing/介词短语`, value: `blowing in the garage` },
+          { type: `text`, value: `, a sense of ` },
+          { type: `slot`, key: `s3_emotion`, hint: `情绪词`, value: `deep guilt` },
+          { type: `text`, value: ` welled up in ` },
+          { type: `slot`, key: `s3_possessive`, hint: `主角所有格`, value: `my` },
+          { type: `text`, value: ` heart.` }
+        ],
+        note: `以冷风吹过车库的外部寒意，直接映衬内心涌起的内疚感（deep guilt），实现“景与情”在单句内的无缝耦合。`,
+        slots: [
+          { key: `s3_noun`, label: `环境/伴随名词`, hint: `如 the chilly wind / darkness`, type: `text`, defaultVal: `the chilly wind` },
+          { key: `s3_state`, label: `伴随状态`, hint: `V-ing / V-ed / 介词短语`, type: `text`, defaultVal: `blowing in the garage` },
+          { key: `s3_emotion`, label: `消极情绪词`, hint: `如 deep guilt / helplessness`, type: `text`, defaultVal: `deep guilt` },
+          { key: `s3_possessive`, label: `主角所有格`, hint: `my / his / her`, type: `text`, defaultVal: `my` }
+        ]
+      },
+      {
+        id: 4,
+        para: 1,
+        code: `P1·S04`,
+        roleTag: `【辅-深化】`,
+        roleType: `fu`,
+        shortTitle: `情绪崩溃`,
+        grammarTag: `独立主格转折 (things failing...) + 无灵主语 caught sb. off guard`,
+        arcX: 260,
+        arcY: 232,
+        templateParts: [
+          { type: `text`, value: `However, things failing to go as smoothly as expected, an unexpected ` },
+          { type: `slot`, label: `【突发状况/困难名词】` },
+          { type: `text`, value: ` caught ` },
+          { type: `slot`, label: `【主角】` },
+          { type: `text`, value: ` completely off guard.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `However, things failing to go as smoothly as expected, an unexpected ` },
+          { type: `slot`, key: `s4_trouble`, hint: `突发状况/困难名词`, value: `emotional breakdown` },
+          { type: `text`, value: ` caught ` },
+          { type: `slot`, key: `s4_hero_obj`, hint: `主角宾格`, value: `me` },
+          { type: `text`, value: ` completely off guard.` }
+        ],
+        note: `全段情绪谷底句！固定独立主格 things failing to go as smoothly as expected 无需改动，只需把中间的困难名词换成具体情境的突发障碍即可。`,
+        slots: [
+          { key: `s4_trouble`, label: `突发状况/困难名词`, hint: `接在 an unexpected 后的单数名词短语`, type: `text`, defaultVal: `emotional breakdown` },
+          { key: `s4_hero_obj`, label: `主角宾格`, hint: `me / him / her`, type: `text`, defaultVal: `me` }
+        ]
+      },
+      {
+        id: 5,
+        para: 1,
+        code: `P1·S05`,
+        roleTag: `【定-悬念】`,
+        roleType: `ding`,
+        shortTitle: `屏息迎暴`,
+        grammarTag: `首尾双分词夹击 (Taking..., sb. did..., bracing... for...)`,
+        arcX: 320,
+        arcY: 206,
+        templateParts: [
+          { type: `text`, value: `Taking a deep breath, ` },
+          { type: `slot`, label: `【主角】` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, label: `(定格动作/眼神)` },
+          { type: `text`, value: `, bracing ` },
+          { type: `slot`, label: `himself/herself` },
+          { type: `text`, value: ` for ` },
+          { type: `slot`, label: `【即将到来的风暴/后果】` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `Taking a deep breath, ` },
+          { type: `slot`, key: `s5_hero`, hint: `主角`, value: `I` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, key: `s5_action`, hint: `定格动作/眼神`, value: `forced myself to look up` },
+          { type: `text`, value: `, bracing ` },
+          { type: `slot`, key: `s5_self`, hint: `反身代词`, value: `myself` },
+          { type: `text`, value: ` for ` },
+          { type: `slot`, key: `s5_storm`, hint: `即将到来的风暴/后果`, value: `the storm of anger I was sure would come` },
+          { type: `text`, value: `.` }
+        ],
+        note: `第一段收尾悬念：故意留下“主角自以为即将迎来怒火风暴”的心理预期，为第二段另一方人物的温柔反转制造强烈反差。`,
+        slots: [
+          { key: `s5_hero`, label: `主角人称`, hint: `I / she / he`, type: `text`, defaultVal: `I` },
+          { key: `s5_self`, label: `反身代词`, hint: `myself / himself / herself`, type: `text`, defaultVal: `myself` },
+          { key: `s5_action`, label: `定格动作或眼神`, hint: `过去式动词短语`, type: `text`, wide: true, defaultVal: `forced myself to look up` },
+          { key: `s5_storm`, label: `即将到来的风暴/后果`, hint: `名词短语或定语从句`, type: `text`, wide: true, defaultVal: `the storm of anger I was sure would come` }
+        ]
+      },
+      {
+        id: 6,
+        para: 2,
+        code: `P2·S06`,
+        roleTag: `【定-呼应】`,
+        roleType: `ding`,
+        shortTitle: `察觉安抚`,
+        grammarTag: `Noticing 分词呼应前文细节 + 心理缓冲动作并列 stepped forward`,
+        arcX: 382,
+        arcY: 142,
+        templateParts: [
+          { type: `text`, value: `Noticing ` },
+          { type: `slot`, label: `【主角的局促细节】` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, label: `【另一方人物】` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, label: `(调整心态动作)` },
+          { type: `text`, value: ` and stepped forward to ` },
+          { type: `slot`, label: `(核心安抚动作)` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `Noticing ` },
+          { type: `slot`, key: `s6_detail`, hint: `主角的局促细节`, value: `my pale face and trembling hands` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, key: `s6_other`, hint: `另一方人物`, value: `he` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, key: `s6_adjust`, hint: `调整心态动作`, value: `simply let out a soft sigh, softened his gaze,` },
+          { type: `text`, value: ` and stepped forward to ` },
+          { type: `slot`, key: `s6_comfort`, hint: `核心安抚动作`, value: `comfort me` },
+          { type: `text`, value: `.` }
+        ],
+        note: `全篇最关键的转折点：用 Noticing my pale face and trembling hands 直接呼应句1的发抖双手，再用“轻叹—眼神柔和—上前”完成温柔破局。`,
+        slots: [
+          { key: `s6_other`, label: `另一方人物`, hint: `如 he / Mom / my father`, type: `text`, defaultVal: `he` },
+          { key: `s6_comfort`, label: `核心安抚动作`, hint: `接在 stepped forward to 后`, type: `text`, defaultVal: `comfort me` },
+          { key: `s6_detail`, label: `主角的局促细节`, hint: `呼应第一段的外显紧张细节`, type: `text`, wide: true, defaultVal: `my pale face and trembling hands` },
+          { key: `s6_adjust`, label: `调整心态动作`, hint: `如 simply let out a soft sigh, softened his gaze,`, type: `text`, wide: true, defaultVal: `simply let out a soft sigh, softened his gaze,` }
+        ]
+      },
+      {
+        id: 7,
+        para: 2,
+        code: `P2·S07`,
+        roleTag: `【辅-动作链】`,
+        roleType: `fu`,
+        shortTitle: `动作+台词`,
+        grammarTag: `gently 修饰三连温情动作链 + saying, "..." 引出核心台词`,
+        arcX: 442,
+        arcY: 114,
+        templateParts: [
+          { type: `slot`, label: `【人物】` },
+          { type: `text`, value: ` gently ` },
+          { type: `slot`, label: `(动作1: 肢体安抚)` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, label: `(动作2: 察看/神态)` },
+          { type: `text`, value: `, and ` },
+          { type: `slot`, label: `(动作3: 说话引导)` },
+          { type: `text`, value: `, saying, "` },
+          { type: `slot`, label: `【核心台词】` },
+          { type: `text`, value: `"` }
+        ],
+        exemplarParts: [
+          { type: `slot`, key: `s7_other`, hint: `人物`, value: `He` },
+          { type: `text`, value: ` gently ` },
+          { type: `slot`, key: `s7_act1`, hint: `肢体安抚`, value: `patted my shoulder` },
+          { type: `text`, value: `, ` },
+          { type: `slot`, key: `s7_act2`, hint: `察看/神态`, value: `knelt down to inspect the white scratches` },
+          { type: `text`, value: `, and ` },
+          { type: `slot`, key: `s7_act3`, hint: `说话引导`, value: `flashed me a reassuring smile` },
+          { type: `text`, value: `, saying, "` },
+          { type: `slot`, key: `s7_quote`, hint: `核心台词`, value: `Don't worry, son—nothing matters more than your thoughtful heart.` },
+          { type: `text`, value: `"` }
+        ],
+        note: `与第一段句2形成镜像对称：同样是三连动词链，前段表现惊慌掩饰，本句则用“轻拍—蹲下察看—微笑”承载温情与核心台词。`,
+        slots: [
+          { key: `s7_other`, label: `人物主语`, hint: `如 He / She`, type: `text`, defaultVal: `He` },
+          { key: `s7_act1`, label: `动作1：肢体安抚`, hint: `如 patted my shoulder`, type: `text`, defaultVal: `patted my shoulder` },
+          { key: `s7_act2`, label: `动作2：察看或神态`, hint: `如 knelt down to inspect...`, type: `text`, defaultVal: `knelt down to inspect the white scratches` },
+          { key: `s7_act3`, label: `动作3：引导说话神态`, hint: `如 flashed me a reassuring smile`, type: `text`, defaultVal: `flashed me a reassuring smile` },
+          { key: `s7_quote`, label: `核心台词（英文直接引语）`, hint: `点明宽容或心意比结果重要`, type: `text`, wide: true, defaultVal: `Don't worry, son—nothing matters more than your thoughtful heart.` }
+        ]
+      },
+      {
+        id: 8,
+        para: 2,
+        code: `P2·S08`,
+        roleTag: `【辅-结果】`,
+        roleType: `fu`,
+        shortTitle: `并肩化解`,
+        grammarTag: `Working side by side + 协同动作 + until 引出危机消除结果`,
+        arcX: 502,
+        arcY: 92,
+        templateParts: [
+          { type: `text`, value: `Working side by side, ` },
+          { type: `slot`, label: `【双方】` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, label: `(协同动作1) and (协同动作2)` },
+          { type: `text`, value: ` until ` },
+          { type: `slot`, label: `【危机消除的结果】` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `Working side by side, ` },
+          { type: `slot`, key: `s8_pair`, hint: `双方`, value: `we` },
+          { type: `text`, value: ` ` },
+          { type: `slot`, key: `s8_coop`, hint: `协同动作`, value: `fetched a bottle of car wax and a soft cloth, carefully buffing the surface` },
+          { type: `text`, value: ` until ` },
+          { type: `slot`, key: `s8_result`, hint: `危机消除结果`, value: `the deep marks gradually faded into a faint sheen` },
+          { type: `text`, value: `.` }
+        ],
+        note: `落实“共同解决问题”的过程，避免空洞跳到结局；until 从句精准交代问题缓解或修复的客观画面。`,
+        slots: [
+          { key: `s8_pair`, label: `双方主语`, hint: `如 we / they`, type: `text`, defaultVal: `we` },
+          { key: `s8_coop`, label: `协同动作链（动作1 + 动作2）`, hint: `可采用“过去式动作 + 分词伴随”`, type: `text`, wide: true, defaultVal: `fetched a bottle of car wax and a soft cloth, carefully buffing the surface` },
+          { key: `s8_result`, label: `危机消除的结果`, hint: `接在 until 后的完整从句`, type: `text`, wide: true, defaultVal: `the deep marks gradually faded into a faint sheen` }
+        ]
+      },
+      {
+        id: 9,
+        para: 2,
+        code: `P2·S09`,
+        roleTag: `【定-情绪】`,
+        roleType: `ding`,
+        shortTitle: `释怀落泪`,
+        grammarTag: `Seeing 画面 + a wave of... washed over + bringing 生理反应`,
+        arcX: 562,
+        arcY: 72,
+        templateParts: [
+          { type: `text`, value: `Seeing ` },
+          { type: `slot`, label: `【结局画面】` },
+          { type: `text`, value: `, a wave of ` },
+          { type: `slot`, label: `(积极情绪词)` },
+          { type: `text`, value: ` washed over ` },
+          { type: `slot`, label: `【主角】` },
+          { type: `text`, value: `, bringing ` },
+          { type: `slot`, label: `(生理反应)` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `Seeing ` },
+          { type: `slot`, key: `s9_scene`, hint: `结局画面`, value: `the navy-blue sedan shining once again in the afternoon sun` },
+          { type: `text`, value: `, a wave of ` },
+          { type: `slot`, key: `s9_emotion`, hint: `积极情绪词`, value: `relief and gratitude` },
+          { type: `text`, value: ` washed over ` },
+          { type: `slot`, key: `s9_hero_obj`, hint: `主角宾格`, value: `me` },
+          { type: `text`, value: `, bringing ` },
+          { type: `slot`, key: `s9_reaction`, hint: `生理反应`, value: `tears of warmth to my eyes` },
+          { type: `text`, value: `.` }
+        ],
+        note: `以“阳光下重焕光泽的轿车”视觉收尾呼应开头，再用无灵主语情绪句配生理反应（暖泪盈眶）将情感推向高潮。`,
+        slots: [
+          { key: `s9_emotion`, label: `积极情绪词`, hint: `如 relief and gratitude / warmth`, type: `text`, defaultVal: `relief and gratitude` },
+          { key: `s9_hero_obj`, label: `主角宾格`, hint: `me / him / her`, type: `text`, defaultVal: `me` },
+          { key: `s9_scene`, label: `结局画面`, hint: `视觉化的温暖收尾场景`, type: `text`, wide: true, defaultVal: `the navy-blue sedan shining once again in the afternoon sun` },
+          { key: `s9_reaction`, label: `生理反应`, hint: `接 bringing 后，如 tears of warmth to my eyes`, type: `text`, wide: true, defaultVal: `tears of warmth to my eyes` }
+        ]
+      },
+      {
+        id: 10,
+        para: 2,
+        code: `P2·S10`,
+        roleTag: `【定-升华】`,
+        roleType: `ding`,
+        shortTitle: `主题定格`,
+        grammarTag: `It was at that moment that... 强调句升华主旨`,
+        arcX: 622,
+        arcY: 58,
+        templateParts: [
+          { type: `text`, value: `It was at that moment that ` },
+          { type: `slot`, label: `【主角】` },
+          { type: `text`, value: ` truly understood that ` },
+          { type: `slot`, label: `【主题金句：家是包容瑕疵的避风港】` },
+          { type: `text`, value: `.` }
+        ],
+        exemplarParts: [
+          { type: `text`, value: `It was at that moment that ` },
+          { type: `slot`, key: `s10_hero`, hint: `主角`, value: `I` },
+          { type: `text`, value: ` truly understood that ` },
+          { type: `slot`, key: `s10_theme`, hint: `主题金句`, value: `home is always a safe harbor where clumsy love and imperfections are warmly embraced` },
+          { type: `text`, value: `.` }
+        ],
+        note: `使用经典强调句型稳稳收篇，把具体事件提炼为“家是包容笨拙爱意与不完美的避风港”这一普适主题。`,
+        slots: [
+          { key: `s10_hero`, label: `主角人称`, hint: `I / she / he`, type: `text`, defaultVal: `I` },
+          { key: `s10_theme`, label: `主题金句内容`, hint: `完整英文宾语从句，点明文章主旨`, type: `text`, wide: true, defaultVal: `home is always a safe harbor where clumsy love and imperfections are warmly embraced` }
+        ]
+      }
+    ];
+
+    /* Application state (persisted via notebookAppApi) */
+    const appState = {
+      activeArcId: 1,
+      studyMode: `compare`,
+      roleFilter: `all`,
+      masteredIds: [],
+      revealedClozeKeys: [],
+      highlightCustomSlots: true,
+      slotValues: buildDefaultSlotValues()
+    };
+
+    function buildDefaultSlotValues() {
+      const defaults = {};
+      SENTENCES.forEach(function (s) {
+        s.slots.forEach(function (sl) {
+          defaults[sl.key] = sl.defaultVal;
+        });
+      });
+      return defaults;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function countWords(text) {
+      const cleaned = String(text || ``).trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function getSentenceById(id) {
+      return SENTENCES.find(function (s) { return s.id === id; }) || SENTENCES[0];
+    }
+
+    function assembleSentencePlain(s, valuesMap) {
+      return s.exemplarParts.map(function (part) {
+        if (part.type === `text`) return part.value;
+        const val = (valuesMap[part.key] || ``).trim();
+        return val ? val : `[${part.hint}]`;
+      }).join(``).replace(/\s{2,}/g, ` `);
+    }
+
+    function assembleSentenceHtml(s, valuesMap, highlightSlots) {
+      return s.exemplarParts.map(function (part) {
+        if (part.type === `text`) return escapeHtml(part.value);
+        const val = (valuesMap[part.key] || ``).trim();
+        if (!val) {
+          return `<span class="essay-slot-missing">[${escapeHtml(part.hint)}]</span>`;
+        }
+        if (highlightSlots) {
+          return `<span class="essay-slot-filled">${escapeHtml(val)}</span>`;
+        }
+        return escapeHtml(val);
+      }).join(``);
+    }
+
+    function isSentenceComplete(s, valuesMap) {
+      return s.slots.every(function (sl) {
+        return Boolean((valuesMap[sl.key] || ``).trim());
+      });
+    }
+
+    /* Persist state safely */
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          activeArcId: appState.activeArcId,
+          studyMode: appState.studyMode,
+          roleFilter: appState.roleFilter,
+          masteredIds: appState.masteredIds,
+          revealedClozeKeys: appState.revealedClozeKeys,
+          highlightCustomSlots: appState.highlightCustomSlots,
+          slotValues: appState.slotValues
+        });
+      } catch (err) {
+        /* Fail silently in non-shim preview environments */
+      }
+    }
+
+    /* Render SVG Arc Nodes */
+    function renderArcNodes() {
+      const layer = document.getElementById(`arc-nodes-layer`);
+      if (!layer) return;
+      const svgNs = `http://www.w3.org/2000/svg`;
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+
+      SENTENCES.forEach(function (s) {
+        const g = document.createElementNS(svgNs, `g`);
+        g.setAttribute(`class`, `arc-node-group` + (appState.activeArcId === s.id ? ` is-active` : ``));
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, `句${s.id} ${s.roleTag} ${s.shortTitle}`);
+
+        g.addEventListener(`click`, function () {
+          selectArcNode(s.id);
+        });
+        g.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectArcNode(s.id);
+          }
+        });
+
+        const ring = document.createElementNS(svgNs, `circle`);
+        ring.setAttribute(`class`, `arc-node-ring`);
+        ring.setAttribute(`cx`, String(s.arcX));
+        ring.setAttribute(`cy`, String(s.arcY));
+        ring.setAttribute(`r`, `11`);
+        g.appendChild(ring);
+
+        const dot = document.createElementNS(svgNs, `circle`);
+        dot.setAttribute(`class`, `arc-node-dot ` + (s.roleType === `ding` ? `arc-node-dot--ding` : `arc-node-dot--fu`));
+        dot.setAttribute(`cx`, String(s.arcX));
+        dot.setAttribute(`cy`, String(s.arcY));
+        dot.setAttribute(`r`, appState.activeArcId === s.id ? `7` : `5.5`);
+        g.appendChild(dot);
+
+        const labelY = s.arcY > 195 ? s.arcY + 22 : s.arcY - 14;
+        const shortY = s.arcY > 195 ? s.arcY + 35 : s.arcY - 26;
+
+        const lbl = document.createElementNS(svgNs, `text`);
+        lbl.setAttribute(`class`, `arc-node-label`);
+        lbl.setAttribute(`x`, String(s.arcX));
+        lbl.setAttribute(`y`, String(labelY));
+        lbl.textContent = `S${String(s.id).padStart(2, `0`)}`;
+        g.appendChild(lbl);
+
+        const sh = document.createElementNS(svgNs, `text`);
+        sh.setAttribute(`class`, `arc-node-short`);
+        sh.setAttribute(`x`, String(s.arcX));
+        sh.setAttribute(`y`, String(shortY));
+        sh.textContent = s.shortTitle;
+        g.appendChild(sh);
+
+        const hit = document.createElementNS(svgNs, `circle`);
+        hit.setAttribute(`class`, `arc-node-hit`);
+        hit.setAttribute(`cx`, String(s.arcX));
+        hit.setAttribute(`cy`, String(s.arcY));
+        hit.setAttribute(`r`, `18`);
+        g.appendChild(hit);
+
+        layer.appendChild(g);
+      });
+    }
+
+    function renderArcInspector() {
+      const s = getSentenceById(appState.activeArcId);
+      const idEl = document.getElementById(`insp-id`);
+      const roleEl = document.getElementById(`insp-role`);
+      const titleEl = document.getElementById(`insp-title`);
+      const tplEl = document.getElementById(`insp-template`);
+      const exEl = document.getElementById(`insp-exemplar`);
+      const noteEl = document.getElementById(`insp-note`);
+
+      if (idEl) idEl.textContent = `PARA ${s.para} · 句${s.id}`;
+      if (roleEl) {
+        roleEl.textContent = s.roleTag;
+        roleEl.className = `role-badge ` + (s.roleType === `ding` ? `role-badge--ding` : `role-badge--fu`);
+      }
+      if (titleEl) titleEl.textContent = `${s.shortTitle} · ${s.grammarTag}`;
+      if (tplEl) {
+        tplEl.innerHTML = s.templateParts.map(function (p) {
+          return p.type === `text` ? escapeHtml(p.value) : `<span class="slot-pill">${escapeHtml(p.label)}</span>`;
+        }).join(``);
+      }
+      if (exEl) {
+        exEl.innerHTML = s.exemplarParts.map(function (p) {
+          return p.type === `text` ? escapeHtml(p.value) : `<span class="filled-span">${escapeHtml(p.value)}</span>`;
+        }).join(``);
+      }
+      if (noteEl) noteEl.textContent = s.note;
+    }
+
+    function selectArcNode(id) {
+      appState.activeArcId = id;
+      renderArcNodes();
+      renderArcInspector();
+      saveState();
+    }
+
+    function jumpToSentenceCard() {
+      const id = appState.activeArcId;
+      if (appState.roleFilter === `ding` && getSentenceById(id).roleType !== `ding`) {
+        setRoleFilter(`all`);
+      }
+      const card = document.getElementById(`sentence-card-${id}`);
+      if (!card) return;
+      document.querySelectorAll(`.sentence-card.is-highlighted`).forEach(function (el) {
+        el.classList.remove(`is-highlighted`);
+      });
+      card.classList.add(`is-highlighted`);
+      card.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function jumpToWorkbench(specificId) {
+      const id = typeof specificId === `number` ? specificId : appState.activeArcId;
+      const box = document.getElementById(`wb-card-${id}`);
+      if (!box) return;
+      box.scrollIntoView({ behavior: `smooth`, block: `center` });
+      const firstInput = box.querySelector(`input, select`);
+      if (firstInput) firstInput.focus();
+    }
+
+    /* Render Breakdown Cards for Para 1 & Para 2 */
+    function renderSentenceCards() {
+      const p1Container = document.getElementById(`para1-cards`);
+      const p2Container = document.getElementById(`para2-cards`);
+      if (!p1Container || !p2Container) return;
+
+      const filtered = SENTENCES.filter(function (s) {
+        return appState.roleFilter === `all` || s.roleType === `ding`;
+      });
+
+      const buildHtml = function (list) {
+        return list.map(function (s) {
+          const isMastered = appState.masteredIds.indexOf(s.id) !== -1;
+          const templateHtml = s.templateParts.map(function (p) {
+            return p.type === `text` ? escapeHtml(p.value) : `<span class="slot-pill">${escapeHtml(p.label)}</span>`;
+          }).join(``);
+
+          const exemplarHtml = s.exemplarParts.map(function (p) {
+            if (p.type === `text`) return escapeHtml(p.value);
+            if (appState.studyMode === `compare`) {
+              return `<span class="filled-span">${escapeHtml(p.value)}</span>`;
+            }
+            const isRev = appState.revealedClozeKeys.indexOf(p.key) !== -1;
+            const label = isRev ? escapeHtml(p.value) : `揭晓：${escapeHtml(p.hint)}`;
+            return `<button type="button" class="cloze-btn${isRev ? ` is-revealed` : ``}" onclick="toggleClozeSlot('${p.key}')">${label}</button>`;
+          }).join(``);
+
+          return `
+            <article class="sentence-card${isMastered ? ` is-mastered` : ``}" id="sentence-card-${s.id}">
+              <div class="sentence-head">
+                <div class="sentence-head-left">
+                  <span class="s-index-box">${escapeHtml(s.code)}</span>
+                  <span class="role-badge ${s.roleType === `ding` ? `role-badge--ding` : `role-badge--fu`}">${escapeHtml(s.roleTag)}</span>
+                  <span class="grammar-tag">${escapeHtml(s.grammarTag)}</span>
+                </div>
+                <button type="button" class="mastery-btn" aria-pressed="${isMastered ? `true` : `false`}" onclick="toggleMastery(${s.id})">
+                  <span>${isMastered ? `已掌握` : `标记掌握`}</span>
+                </button>
+              </div>
+              <div class="sentence-body">
+                <div class="pattern-row">
+                  <span class="row-kicker">模板句型公式</span>
+                  <p class="template-line">${templateHtml}</p>
+                </div>
+                <div class="exemplar-row">
+                  <span class="row-kicker">${appState.studyMode === `compare` ? `范文成句对照（高亮部分对应上方槽位）` : `挖空自测（点击蓝色虚线框揭晓原句表达）`}</span>
+                  <p class="exemplar-line">${exemplarHtml}</p>
+                </div>
+              </div>
+              <div class="sentence-foot">
+                <p class="grammar-note">${escapeHtml(s.note)}</p>
+                <button type="button" class="btn btn--secondary btn--sm" onclick="jumpToWorkbench(${s.id})">在工坊中套写此句 →</button>
+              </div>
+            </article>
+          `;
+        }).join(``);
+      };
+
+      p1Container.innerHTML = buildHtml(filtered.filter(function (s) { return s.para === 1; }));
+      p2Container.innerHTML = buildHtml(filtered.filter(function (s) { return s.para === 2; }));
+    }
+
+    function setStudyMode(mode) {
+      appState.studyMode = mode;
+      const cmpBtn = document.getElementById(`mode-compare-btn`);
+      const clzBtn = document.getElementById(`mode-cloze-btn`);
+      const rstBtn = document.getElementById(`cloze-reset-btn`);
+      if (cmpBtn) cmpBtn.classList.toggle(`is-selected`, mode === `compare`);
+      if (clzBtn) clzBtn.classList.toggle(`is-selected`, mode === `cloze`);
+      if (rstBtn) rstBtn.style.display = mode === `cloze` ? `inline-flex` : `none`;
+      renderSentenceCards();
+      saveState();
+    }
+
+    function setRoleFilter(filter) {
+      appState.roleFilter = filter;
+      const allBtn = document.getElementById(`filter-all-btn`);
+      const dingBtn = document.getElementById(`filter-ding-btn`);
+      if (allBtn) allBtn.classList.toggle(`is-selected`, filter === `all`);
+      if (dingBtn) dingBtn.classList.toggle(`is-selected`, filter === `ding`);
+      renderSentenceCards();
+      saveState();
+    }
+
+    function toggleClozeSlot(key) {
+      const idx = appState.revealedClozeKeys.indexOf(key);
+      if (idx === -1) {
+        appState.revealedClozeKeys.push(key);
+      } else {
+        appState.revealedClozeKeys.splice(idx, 1);
+      }
+      renderSentenceCards();
+      saveState();
+    }
+
+    function resetClozeReveals() {
+      appState.revealedClozeKeys = [];
+      renderSentenceCards();
+      saveState();
+    }
+
+    function toggleMastery(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      renderSentenceCards();
+      updateMasteryKpi();
+      saveState();
+    }
+
+    function updateMasteryKpi() {
+      const count = appState.masteredIds.length;
+      const kpiVal = document.getElementById(`kpi-mastery-count`);
+      const kpiBar = document.getElementById(`kpi-mastery-bar`);
+      const headerMeta = document.getElementById(`header-progress-meta`);
+      if (kpiVal) kpiVal.textContent = `${count} / 10 句`;
+      if (kpiBar) kpiBar.style.width = `${count * 10}%`;
+      if (headerMeta) headerMeta.textContent = `MASTERY ${count} / 10`;
+    }
+
+    /* Render Workbench Inputs */
+    function renderWorkbenchInputs() {
+      const p1Box = document.getElementById(`workbench-p1`);
+      const p2Box = document.getElementById(`workbench-p2`);
+      if (!p1Box || !p2Box) return;
+
+      const buildGroup = function (list) {
+        return list.map(function (s) {
+          const complete = isSentenceComplete(s, appState.slotValues);
+          const previewHtml = assembleSentenceHtml(s, appState.slotValues, appState.highlightCustomSlots);
+          const fieldsHtml = s.slots.map(function (sl) {
+            const val = appState.slotValues[sl.key] || ``;
+            const inputId = `input-${sl.key}`;
+            const wideClass = sl.wide ? ` field-group--wide` : ``;
+            if (sl.type === `select`) {
+              const opts = sl.options.map(function (opt) {
+                return `<option value="${escapeHtml(opt)}"${val === opt ? ` selected` : ``}>${escapeHtml(opt)}</option>`;
+              }).join(``);
+              return `
+                <div class="field-group${wideClass}">
+                  <label class="field-label" for="${inputId}">
+                    <span>${escapeHtml(sl.label)}</span>
+                    <span class="field-hint">${escapeHtml(sl.hint)}</span>
+                  </label>
+                  <select class="field-select" id="${inputId}" onchange="onSlotInputChange(${s.id}, '${sl.key}', this.value)">${opts}</select>
+                </div>
+              `;
+            }
+            return `
+              <div class="field-group${wideClass}">
+                <label class="field-label" for="${inputId}">
+                  <span>${escapeHtml(sl.label)}</span>
+                  <span class="field-hint">${escapeHtml(sl.hint)}</span>
+                </label>
+                <input class="field-input" type="text" id="${inputId}" value="${escapeHtml(val)}" oninput="onSlotInputChange(${s.id}, '${sl.key}', this.value)">
+              </div>
+            `;
+          }).join(``);
+
+          return `
+            <div class="slot-editor-card" id="wb-card-${s.id}">
+              <div class="slot-editor-head">
+                <div class="sentence-head-left">
+                  <span class="s-index-box">${escapeHtml(s.code)}</span>
+                  <span class="role-badge ${s.roleType === `ding` ? `role-badge--ding` : `role-badge--fu`}">${escapeHtml(s.roleTag)}</span>
+                </div>
+                <span class="dossier-meta" id="wb-status-${s.id}">${complete ? `COMPLETE` : `NEEDS INPUT`}</span>
+              </div>
+              <p class="slot-live-sentence${complete ? ` is-complete` : ``}" id="wb-preview-${s.id}">${previewHtml}</p>
+              <div class="slot-fields-grid">${fieldsHtml}</div>
+            </div>
+          `;
+        }).join(``);
+      };
+
+      p1Box.innerHTML = buildGroup(SENTENCES.filter(function (s) { return s.para === 1; }));
+      p2Box.innerHTML = buildGroup(SENTENCES.filter(function (s) { return s.para === 2; }));
+    }
+
+    function onSlotInputChange(sentenceId, key, value) {
+      appState.slotValues[key] = value;
+      const s = getSentenceById(sentenceId);
+      const complete = isSentenceComplete(s, appState.slotValues);
+
+      const lineEl = document.getElementById(`wb-preview-${sentenceId}`);
+      if (lineEl) {
+        lineEl.innerHTML = assembleSentenceHtml(s, appState.slotValues, appState.highlightCustomSlots);
+        lineEl.classList.toggle(`is-complete`, complete);
+      }
+      const statusEl = document.getElementById(`wb-status-${sentenceId}`);
+      if (statusEl) {
+        statusEl.textContent = complete ? `COMPLETE` : `NEEDS INPUT`;
+      }
+
+      /* Reset two-step clear button arming if user edits */
+      const clearBtn = document.getElementById(`clear-slots-btn`);
+      if (clearBtn && clearBtn.dataset.armed === `true`) {
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `清空所有槽位（自拟套写）`;
+      }
+
+      updateEssayPreview();
+      saveState();
+    }
+
+    function updateEssayPreview() {
+      const p1Sentences = SENTENCES.filter(function (s) { return s.para === 1; });
+      const p2Sentences = SENTENCES.filter(function (s) { return s.para === 2; });
+
+      const p1Html = p1Sentences.map(function (s) {
+        return assembleSentenceHtml(s, appState.slotValues, appState.highlightCustomSlots);
+      }).join(` `);
+      const p2Html = p2Sentences.map(function (s) {
+        return assembleSentenceHtml(s, appState.slotValues, appState.highlightCustomSlots);
+      }).join(` `);
+
+      const p1Plain = p1Sentences.map(function (s) { return assembleSentencePlain(s, appState.slotValues); }).join(` `);
+      const p2Plain = p2Sentences.map(function (s) { return assembleSentencePlain(s, appState.slotValues); }).join(` `);
+
+      const w1 = countWords(p1Plain);
+      const w2 = countWords(p2Plain);
+      const total = w1 + w2;
+
+      const p1Done = p1Sentences.filter(function (s) { return isSentenceComplete(s, appState.slotValues); }).length;
+      const p2Done = p2Sentences.filter(function (s) { return isSentenceComplete(s, appState.slotValues); }).length;
+      const totalDone = p1Done + p2Done;
+
+      const p1El = document.getElementById(`preview-para-1`);
+      const p2El = document.getElementById(`preview-para-2`);
+      if (p1El) p1El.innerHTML = p1Html;
+      if (p2El) p2El.innerHTML = p2Html;
+
+      const totalWEl = document.getElementById(`out-total-words`);
+      const splitWEl = document.getElementById(`out-split-words`);
+      const compEl = document.getElementById(`out-complete-count`);
+      const readyMeta = document.getElementById(`output-ready-meta`);
+      const p1Badge = document.getElementById(`p1-filled-badge`);
+      const p2Badge = document.getElementById(`p2-filled-badge`);
+
+      if (totalWEl) totalWEl.textContent = `${total} words`;
+      if (splitWEl) splitWEl.textContent = `${w1} / ${w2}`;
+      if (compEl) compEl.textContent = `${totalDone} / 10 句`;
+      if (readyMeta) readyMeta.textContent = `${totalDone} / 10 SENTENCES`;
+      if (p1Badge) p1Badge.textContent = `${p1Done} / 5 READY`;
+      if (p2Badge) p2Badge.textContent = `${p2Done} / 5 READY`;
+    }
+
+    function loadExemplarPreset() {
+      appState.slotValues = buildDefaultSlotValues();
+      const clearBtn = document.getElementById(`clear-slots-btn`);
+      if (clearBtn) {
+        clearBtn.dataset.armed = `false`;
+        clearBtn.innerHTML = `<i data-lucide="eraser" aria-hidden="true"></i> 清空所有槽位（自拟套写）`;
+      }
+      renderWorkbenchInputs();
+      updateEssayPreview();
+      refreshIcons();
+      setWorkbenchStatus(`已载入源文范例「车库刮痕风波」全十句槽位。`, false);
+      saveState();
+    }
+
+    function clearAllSlots(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次点击确认清空全部槽位`;
+        setWorkbenchStatus(`请再次点击“确认清空”以重置当前工坊内容。`, true);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="eraser" aria-hidden="true"></i> 清空所有槽位（自拟套写）`;
+      }
+      SENTENCES.forEach(function (s) {
+        s.slots.forEach(function (sl) {
+          appState.slotValues[sl.key] = sl.type === `select` ? sl.options[0] : ``;
+        });
+      });
+      renderWorkbenchInputs();
+      updateEssayPreview();
+      refreshIcons();
+      setWorkbenchStatus(`已清空槽位，现在可以填入你的新考题情节。`, false);
+      saveState();
+    }
+
+    function togglePreviewHighlight() {
+      appState.highlightCustomSlots = !appState.highlightCustomSlots;
+      const btn = document.getElementById(`toggle-highlight-btn`);
+      if (btn) {
+        btn.classList.toggle(`is-selected`, appState.highlightCustomSlots);
+        btn.textContent = `高亮已填槽位：${appState.highlightCustomSlots ? `开启` : `关闭`}`;
+      }
+      renderWorkbenchInputs();
+      updateEssayPreview();
+      saveState();
+    }
+
+    function buildPlainEssayOutput() {
+      const p1 = SENTENCES.filter(function (s) { return s.para === 1; })
+        .map(function (s) { return assembleSentencePlain(s, appState.slotValues); }).join(` `);
+      const p2 = SENTENCES.filter(function (s) { return s.para === 2; })
+        .map(function (s) { return assembleSentencePlain(s, appState.slotValues); }).join(` `);
+      return `${p1}\n\n${p2}`;
+    }
+
+    function setWorkbenchStatus(msg, isWarn) {
+      const el = document.getElementById(`workbench-status`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle(`is-warn`, Boolean(isWarn));
+    }
+
+    async function copyEssayText() {
+      const text = buildPlainEssayOutput();
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+          await navigator.clipboard.writeText(text);
+          setWorkbenchStatus(`已复制两段完整英文成文到剪贴板。`, false);
+        } else {
+          setWorkbenchStatus(`当前环境不支持剪贴板写入，请使用“导出文本 (.txt)”。`, true);
+        }
+      } catch (err) {
+        setWorkbenchStatus(`当前沙箱限制直接写入剪贴板，建议使用“导出文本 (.txt)”。`, true);
+      }
+    }
+
+    function exportEssayTxt() {
+      const text = buildPlainEssayOutput();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `continuation-writing-10-sentences.txt`
+        });
+        setWorkbenchStatus(`已触发文本文件下载（continuation-writing-10-sentences.txt）。`, false);
+      } else {
+        setWorkbenchStatus(`文件下载接口在当前预览中不可用。`, true);
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function computeExemplarWordCount() {
+      const defaults = buildDefaultSlotValues();
+      const text = SENTENCES.map(function (s) {
+        return assembleSentencePlain(s, defaults);
+      }).join(` `);
+      const kpiEl = document.getElementById(`kpi-exemplar-words`);
+      if (kpiEl) kpiEl.textContent = `${countWords(text)} words`;
+    }
+
+    function restoreFromSavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.activeArcId === `number` && saved.activeArcId >= 1 && saved.activeArcId <= 10) {
+        appState.activeArcId = saved.activeArcId;
+      }
+      if (saved.studyMode === `compare` || saved.studyMode === `cloze`) {
+        appState.studyMode = saved.studyMode;
+      }
+      if (saved.roleFilter === `all` || saved.roleFilter === `ding`) {
+        appState.roleFilter = saved.roleFilter;
+      }
+      if (Array.isArray(saved.masteredIds)) {
+        appState.masteredIds = saved.masteredIds.filter(function (id) {
+          return typeof id === `number` && id >= 1 && id <= 10;
+        });
+      }
+      if (Array.isArray(saved.revealedClozeKeys)) {
+        appState.revealedClozeKeys = saved.revealedClozeKeys.filter(function (k) {
+          return typeof k === `string`;
+        });
+      }
+      if (typeof saved.highlightCustomSlots === `boolean`) {
+        appState.highlightCustomSlots = saved.highlightCustomSlots;
+      }
+      if (saved.slotValues && typeof saved.slotValues === `object`) {
+        Object.keys(appState.slotValues).forEach(function (k) {
+          if (typeof saved.slotValues[k] === `string`) {
+            appState.slotValues[k] = saved.slotValues[k];
+          }
+        });
+      }
+    }
+
+    async function initApp() {
+      computeExemplarWordCount();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          restoreFromSavedState(saved);
+        } catch (err) {
+          /* Ignore state load failures cleanly */
+        }
+      }
+
+      /* Sync UI controls to restored state */
+      const cmpBtn = document.getElementById(`mode-compare-btn`);
+      const clzBtn = document.getElementById(`mode-cloze-btn`);
+      const rstBtn = document.getElementById(`cloze-reset-btn`);
+      if (cmpBtn) cmpBtn.classList.toggle(`is-selected`, appState.studyMode === `compare`);
+      if (clzBtn) clzBtn.classList.toggle(`is-selected`, appState.studyMode === `cloze`);
+      if (rstBtn) rstBtn.style.display = appState.studyMode === `cloze` ? `inline-flex` : `none`;
+
+      const allBtn = document.getElementById(`filter-all-btn`);
+      const dingBtn = document.getElementById(`filter-ding-btn`);
+      if (allBtn) allBtn.classList.toggle(`is-selected`, appState.roleFilter === `all`);
+      if (dingBtn) dingBtn.classList.toggle(`is-selected`, appState.roleFilter === `ding`);
+
+      const hlBtn = document.getElementById(`toggle-highlight-btn`);
+      if (hlBtn) {
+        hlBtn.classList.toggle(`is-selected`, appState.highlightCustomSlots);
+        hlBtn.textContent = `高亮已填槽位：${appState.highlightCustomSlots ? `开启` : `关闭`}`;
+      }
+
+      renderArcNodes();
+      renderArcInspector();
+      renderSentenceCards();
+      updateMasteryKpi();
+      renderWorkbenchInputs();
+      updateEssayPreview();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
